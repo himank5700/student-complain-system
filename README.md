@@ -286,36 +286,4 @@ The CI/CD workflow defined in `.github/workflows/ci-cd.yml` automatically trigge
 
 ---
 
-## 12. College Viva Questions & Answers
-
-1. **Q: Why did you use JWT instead of standard cookie sessions?**  
-   *A:* JWT is stateless and token-based. The server does not need to store session states in memory, making the API scalable across multiple Docker containers or server instances.
-
-2. **Q: How does the application protect against SQL Injection?**  
-   *A:* All database queries use MySQL prepared statements with parameterized placeholders (`?`). User inputs are treated strictly as data literals rather than executable SQL code.
-
-3. **Q: Why use Nginx as a reverse proxy in front of Node.js?**  
-   *A:* Nginx excels at handling static file serving, SSL termination, request buffering, and gzip compression. It shields the Node.js application process from direct public exposure and port conflicts.
-
-4. **Q: What is the role of Docker Compose in this project?**  
-   *A:* Docker Compose manages multi-container lifecycles. It sets up isolated bridge networks, manages persistent volumes for MySQL, and defines health-check dependencies so the backend waits until MySQL is fully initialized.
-
-5. **Q: How is role-based access control (RBAC) enforced?**  
-   *A:* We implement custom Express middleware (`authenticateToken` and `requireAdmin`). The middleware decodes the JWT and validates the `role` claim before granting access to administrative routes.
-
----
-
-## 13. Screenshots Checklist for Project Report
-
-When preparing your final college submission document, capture the following 8 screenshots:
-
-1. **Homepage / Landing Page**: Full view of `index.html` showcasing the college theme, feature cards, and categories.
-2. **Login Page**: Showing the demo quick-fill buttons and clean form.
-3. **Student Dashboard**: Displaying submitted complaints, status badges, and metric cards.
-4. **Lodge Grievance Form**: Showing category selection, validation counter, and successful submission notification with generated Complaint ID.
-5. **Tracking Timeline**: Detailed view of `track-complaint.html` showing the 4-step progress stepper and activity history logs.
-6. **Administrator Dashboard**: Showing the 4 KPI cards (Total, Pending, In Progress, Resolved) and complaints table.
-7. **Admin Update Modal**: Showing the modal where status is updated to "Resolved" and administrative remarks are entered.
-8. **Automated Tests / Terminal Output**: Showing all 12 Jest tests passing with green checkmarks (`npm test`).
-# student-complain-system
 # student-complain-system
