@@ -11,18 +11,26 @@ require('dotenv').config({ path: path.resolve(__dirname, '../../../.env') });
  * - Reuses connections for better performance
  * - Uses promises for clean async/await syntax
  */
-const pool = mysql.createPool({
+const poolConfig = {
   host: process.env.DB_HOST || 'localhost',
   port: parseInt(process.env.DB_PORT, 10) || 3306,
   user: process.env.DB_USER || 'root',
   password: process.env.DB_PASSWORD || '',
   database: process.env.DB_NAME || 'student_complaint_system',
   waitForConnections: true,
-  connectionLimit: 10,
+  connectionLimit: parseInt(process.env.DB_CONNECTION_LIMIT, 10) || (process.env.VERCEL ? 5 : 10),
   queueLimit: 0,
   enableKeepAlive: true,
   keepAliveInitialDelay: 0
-});
+};
+
+if (process.env.DB_SSL === 'true') {
+  poolConfig.ssl = {
+    rejectUnauthorized: process.env.DB_SSL_REJECT_UNAUTHORIZED !== 'false'
+  };
+}
+
+const pool = mysql.createPool(poolConfig);
 
 /**
  * Test the database connection and log connection status

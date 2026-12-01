@@ -60,9 +60,9 @@ app.use('/api/*', notFoundHandler);
 app.use(errorHandler);
 
 // ==========================================
-// Server Startup (Only when not run by Jest tests)
+// Server Startup (Only when not run by Jest tests or Vercel Serverless)
 // ==========================================
-if (process.env.NODE_ENV !== 'test') {
+if (process.env.NODE_ENV !== 'test' && !process.env.VERCEL) {
   app.listen(PORT, async () => {
     console.log(`=======================================================`);
     console.log(`🚀 Student Complaint Management System Server Started`);
