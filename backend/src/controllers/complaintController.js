@@ -360,14 +360,17 @@ async function getDashboardStats(req, res, next) {
     return res.status(200).json({
       success: true,
       stats: {
-        total: stats.total || 0,
+        total: Number(stats.total) || 0,
         pending: (Number(stats.submitted) || 0) + (Number(stats.under_review) || 0),
         in_progress: Number(stats.in_progress) || 0,
         resolved: Number(stats.resolved) || 0,
         rejected: Number(stats.rejected) || 0,
-        total_students: userCounts[0].total_students || 0
+        total_students: Number(userCounts[0].total_students) || 0
       },
-      category_breakdown: categoryCounts,
+      category_breakdown: categoryCounts.map((item) => ({
+        ...item,
+        count: Number(item.count) || 0
+      })),
       recent_complaints: recentComplaints
     });
   } catch (error) {
